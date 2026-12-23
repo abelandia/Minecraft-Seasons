@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "minecraft_seasons",
+  "version": "${version}",
+  "name": "Minecraft Seasons",
+  "description": "Four seasons with changing colors and stacking snow.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.abelandia.seasons.SeasonsMod"],
+    "client": ["io.github.abelandia.seasons.SeasonsClient"]
+  },
+  "mixins": ["minecraft_seasons.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
