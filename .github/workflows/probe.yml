@@ -13,14 +13,6 @@ jobs:
         with: { gradle-version: '9.8.0' }
       - run: |
           CP=$(gradle -q printClasspath | grep '^CP=' | cut -c4-)
-          for c in net.minecraft.world.level.biome.Biome net.minecraft.client.renderer.BiomeColors \
-            net.minecraft.server.level.ServerLevel net.minecraft.world.level.block.SnowLayerBlock \
-            net.minecraft.world.level.levelgen.Heightmap\$Types \
-            net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents \
-            'net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents$EndTick'; do
-            javap -p -cp "$CP" "$c" || echo "MISSING $c"
+          for c in net.minecraft.client.Minecraft net.minecraft.client.renderer.LevelRenderer net.minecraft.client.renderer.extract.LevelExtractor net.minecraft.client.multiplayer.ClientLevel; do
+            echo "== $c"; javap -p -cp "$CP" $c | grep -i -E 'allChanged|invalidate|reload|setDirty|SectionDirty|clearTintCaches|levelExtractor|levelRenderer| level;'
           done
-          for j in $(echo "$CP" | tr ':' '\n' | grep -i -E 'minecraft'); do
-            unzip -Z1 "$j" | grep -E '(BiomeColor|LevelTicks|WeatherEffectRenderer|/Level|LevelReader|WorldClock|clock/)[A-Za-z]*\.class'
-          done | sort -u
-          javap -cp "$CP" net.minecraft.world.level.Level | grep -i -E 'time|rain|weather|bright|sky|seaLevel'
