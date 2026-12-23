@@ -1,0 +1,26 @@
+name: probe
+on:
+  push:
+    branches: [probe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.0' }
+      - run: |
+          CP=$(gradle -q printClasspath | grep '^CP=' | cut -c4-)
+          for c in net.minecraft.world.level.biome.Biome net.minecraft.client.renderer.BiomeColors \
+            net.minecraft.server.level.ServerLevel net.minecraft.world.level.block.SnowLayerBlock \
+            net.minecraft.world.level.levelgen.Heightmap\$Types \
+            net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents \
+            'net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents$EndTick'; do
+            javap -p -cp "$CP" "$c" || echo "MISSING $c"
+          done
+          for j in $(echo "$CP" | tr ':' '\n' | grep -i -E 'minecraft'); do
+            unzip -Z1 "$j" | grep -E '(BiomeColor|LevelTicks|WeatherEffectRenderer|/Level|LevelReader|WorldClock|clock/)[A-Za-z]*\.class'
+          done | sort -u
+          javap -cp "$CP" net.minecraft.world.level.Level | grep -i -E 'time|rain|weather|bright|sky|seaLevel'
