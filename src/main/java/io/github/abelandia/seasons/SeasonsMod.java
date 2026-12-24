@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public class SeasonsMod implements ModInitializer {
     private static final int RADIUS = 64;
     private static final int COLUMNS_PER_TICK = 40;
+    private static final int MAX_SNOW_BLOCKS = 3;
 
     @Override
     public void onInitialize() {
@@ -51,7 +52,12 @@ public class SeasonsMod implements ModInitializer {
             if (!level.isRaining() || !level.getBiome(pos).value().coldEnoughToSnow(pos, level.getSeaLevel())) return;
             if (snow) {
                 int layers = state.getValue(SnowLayerBlock.LAYERS);
-                if (layers < 8) level.setBlockAndUpdate(pos, state.setValue(SnowLayerBlock.LAYERS, layers + 1));
+                if (layers < 8) {
+                    level.setBlockAndUpdate(pos, state.setValue(SnowLayerBlock.LAYERS, layers + 1));
+                } else if (level.getBlockState(pos.above()).isAir()
+                        && !level.getBlockState(pos.below(MAX_SNOW_BLOCKS - 1)).is(Blocks.SNOW)) {
+                    level.setBlockAndUpdate(pos.above(), Blocks.SNOW.defaultBlockState());
+                }
             } else if (state.isAir() && Blocks.SNOW.defaultBlockState().canSurvive(level, pos)) {
                 level.setBlockAndUpdate(pos, Blocks.SNOW.defaultBlockState());
             }

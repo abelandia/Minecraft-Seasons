@@ -32,5 +32,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag=v$(grep '^mod_version=' gradle.properties | cut -d= -f2)
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Minecraft Seasons $tag" --notes "Stage 1 test build for Minecraft 26.4 (Fabric)."
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Minecraft Seasons $tag" --notes "Test build for Minecraft 26.4 (Fabric)."
           gh release upload "$tag" build/libs/*.jar --clobber

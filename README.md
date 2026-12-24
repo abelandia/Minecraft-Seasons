@@ -5,7 +5,7 @@ A Fabric mod for Minecraft Java Edition 26.4 that adds seasons.
 ## Stage 1
 - Summer, fall, winter and spring, 8 in-game days each
 - Grass and leaf colors change (spruce and birch leaves stay the same)
-- Snow stacks up to 8 layers during winter storms and melts in spring
+- Snow stacks up to 3 blocks deep during winter storms and melts in spring
 
 ## Install
 1. Install Fabric Loader for 26.4 from https://fabricmc.net/use/installer/
