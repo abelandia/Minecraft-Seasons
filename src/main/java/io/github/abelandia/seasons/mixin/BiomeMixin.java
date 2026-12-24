@@ -16,11 +16,13 @@ abstract class BiomeMixin {
 
     @Inject(method = "getGrassColor", at = @At("RETURN"), cancellable = true)
     private void seasons$grass(CallbackInfoReturnable<Integer> info) {
-        info.setReturnValue(Season.current.tintColor(info.getReturnValueI()));
+        info.setReturnValue(Season.current == Season.FALL
+                ? info.getReturnValueI() : Season.current.tintColor(info.getReturnValueI()));
     }
 
     @Inject(method = "getFoliageColor", at = @At("RETURN"), cancellable = true)
     private void seasons$foliage(CallbackInfoReturnable<Integer> info) {
-        info.setReturnValue(Season.current.tintColor(info.getReturnValueI()));
+        info.setReturnValue(Season.current == Season.FALL
+                ? info.getReturnValueI() : Season.current.tintColor(info.getReturnValueI()));
     }
 }

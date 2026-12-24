@@ -12,6 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.8.0' }
       - run: gradle build
+      - name: Show method signatures
+        run: |
+          CP=$(gradle -q printClasspath | grep '^CP=' | cut -c4-)
+          javap -p -cp "$CP" net.minecraft.client.multiplayer.ClientLevel | grep -i tint
       - name: Check that a server starts with the mod
         run: |
           mkdir -p run && echo eula=true > run/eula.txt

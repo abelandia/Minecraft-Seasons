@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 public class SeasonsClient implements ClientModInitializer {
     private Season shown;
+    private int shownLine;
 
     @Override
     public void onInitializeClient() {
@@ -14,8 +15,10 @@ public class SeasonsClient implements ClientModInitializer {
                 return;
             }
             Season.current = Season.fromClockTime(client.level.getOverworldClockTime());
+            Season.fallLine = Season.fallLineFor(client.level.getOverworldClockTime());
             // Redraw the world when the season changes so the colors update.
-            if (Season.current != shown) {
+            if (Season.current != shown || (Season.current == Season.FALL && Season.fallLine != shownLine)) {
+                shownLine = Season.fallLine;
                 shown = Season.current;
                 client.level.clearTintCaches();
                 client.levelExtractor.allChanged();

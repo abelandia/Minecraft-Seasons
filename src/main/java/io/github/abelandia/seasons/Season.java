@@ -12,6 +12,16 @@ public enum Season {
     /** The season the game is in right now. Updated every tick. */
     public static volatile Season current = SUMMER;
 
+    /** Fall colors have reached everything at or above this height. */
+    public static volatile int fallLine = 200;
+
+    /** Fall starts high up and works down over the first six days. */
+    public static int fallLineFor(long clockTime) {
+        long ticks = Math.floorMod(clockTime, DAYS_PER_SEASON * 24000L);
+        int line = 180 - (int) (130 * Math.min(1.0, ticks / (6 * 24000.0)));
+        return line / 10 * 10;
+    }
+
     public final float temperatureOffset;
     private final int tint;
     private final float tintStrength;
