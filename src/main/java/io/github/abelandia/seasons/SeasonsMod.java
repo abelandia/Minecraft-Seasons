@@ -19,6 +19,7 @@ public class SeasonsMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        SelfTest.register();
         ServerTickEvents.END_SERVER_TICK.register(SeasonsMod::tick);
         // A snowball landing on a slope can set off an avalanche.
         ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> {
